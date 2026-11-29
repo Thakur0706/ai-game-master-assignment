@@ -3,7 +3,7 @@
 A text adventure where you type anything you like. A small local model (`qwen3:4b`) reads your words and tells
 the story. **Ordinary code decides what actually happens**, so the rules hold whatever you or the model say.
 
-**Demo video (3 min):** _add your unlisted YouTube or Drive link here_
+**Demo video (3 min):** [Watch Demo on Google Drive](https://drive.google.com/drive/folders/14iuoxgxjdySuPreSEjjV2dB0Jn7GuvL3?usp=sharing)
 
 ![Play screen with the debug panel](docs/screenshots/02-play-and-debug.png)
 
