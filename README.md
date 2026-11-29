@@ -28,15 +28,11 @@ All settings are in [.env.example](.env.example).
 
 ## Architecture
 
-```
-                 model call 1          code           code (RULES.md)        model call 2        code
- player text ──► PARSER ──────────► SCHEMA CHECK ──► RESOLVER ──► RULE ENGINE ──► NARRATOR ──► TRUTH GUARD ──► reply
-                 (compact scene)    + GROUNDING      names → IDs   validate,       or SHOPKEEPER   falls back to
-                                    retry/fallback   ambiguous?    apply on a      (sees only      template text
-                                                     ask player    COPY of state   validated facts)
-                                                                        │
-                                   invariant check ◄────────────────────┘ ──► SQLite (one atomic write) + JSONL log
-```
+**The model suggests, code decides.** One game turn flows through 10 steps from player text to a state change that's guaranteed to follow the rules.
+
+![Architecture Diagram](docs/architecture-diagram.png)
+
+**Key principle:** The model never writes state. Its output is only a suggestion that code validates, applies and then narrates.
 
 | Module | Job |
 |---|---|
